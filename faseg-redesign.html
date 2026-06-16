@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F@seg Technology — Audit · Conseil · Expertise</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+      <svg
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- ══════ SIDEBAR ══════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__logo">
+        <div class="logo-mark">F@seg Technology</div>
+        <div
+          class="logo-sub"
+          data-fr="Audit · Conseil · Expertise"
+          data-en="Audit · Advisory · Expertise"
+        >
+          Audit · Conseil · Expertise
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <div class="nav-section">
+          <div class="nav-label" data-fr="Navigation" data-en="Navigation">
+            Navigation
+          </div>
+          <a class="nav-item active" onclick="showPage('home', this)">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+              />
+            </svg>
+            <span data-fr="Accueil" data-en="Home">Accueil</span>
+          </a>
+          <a class="nav-item" onclick="showPage('about', this)">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path stroke-linecap="round" d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <span data-fr="À propos" data-en="About Us">À propos</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label" data-fr="Services" data-en="Services">
+            Services
+          </div>
+          <a
+            class="nav-item"
+            onclick="
+              showPage('home', this);
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('services')
+                    .scrollIntoView({ behavior: 'smooth' }),
+                400,
+              );
+            "
+          >
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
+            </svg>
+            <span data-fr="Audit & Conseil" data-en="Audit & Advisory"
+              >Audit & Conseil</span
+            >
+          </a>
+          <a
+            class="nav-item"
+            onclick="
+              showPage('home', this);
+              setTimeout(
+                () =>
+                  document
+                    .getElementById('formations')
+                    .scrollIntoView({ behavior: 'smooth' }),
+                400,
+              );
+            "
+          >
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              />
+            </svg>
+            <span data-fr="Formations" data-en="Training Programs"
+              >Formations</span
+            >
+          </a>
+          <a class="nav-item" href="#">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"
+              />
+            </svg>
+            <span data-fr="E-Learning" data-en="E-Learning">E-Learning</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label" data-fr="Contact" data-en="Contact">
+            Contact
+          </div>
+          <a class="nav-item" href="#">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            <span data-fr="Nous contacter" data-en="Contact Us"
+              >Nous contacter</span
+            >
+          </a>
+          <a class="nav-item" href="#">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+              />
+            </svg>
+            <span data-fr="Annonces" data-en="Announcements">Annonces</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__contact">
+          <p>Lambangny, Commune de Ratoma</p>
+          <p>Conakry, Guinée</p>
+          <a href="tel:+224625887777">+224 625 88 77 77</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════ MAIN ══════ -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <span class="breadcrumb"
+            >F@seg Technology —
+            <span data-fr="Cabinet d'Expertise" data-en="Expert Firm"
+              >Cabinet d'Expertise</span
+            ></span
+          >
+        </div>
+        <div class="topbar__actions">
+          <div class="lang-toggle">
+            <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">
+              FR
+            </button>
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">
+              EN
+            </button>
+          </div>
+          <a href="#" class="btn btn-outline">
+            <svg
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
+              />
+            </svg>
+            <span data-fr="Se connecter" data-en="Log in">Log in</span>
+          </a>
+          <a href="#" class="btn btn-primary"
+            ><span data-fr="Nous contacter" data-en="Contact Us"
+              >Contact Us</span
+            ></a
+          >
+        </div>
+      </header>
+
+      <!-- ══ HOME PAGE ══ -->
+      <div class="page active" id="page-home">
+        <section class="hero">
+          <div class="hero__bg"></div>
+          <div class="hero__grid"></div>
+          <div class="hero__content">
+            <div class="hero__eyebrow">
+              <div class="pulse"></div>
+              <span
+                data-fr="Cabinet Agréé — Conakry, Guinée"
+                data-en="Accredited Firm — Conakry, Guinea"
+                >Cabinet Agréé — Conakry, Guinée</span
+              >
+            </div>
+            <h1
+              data-fr="Votre partenaire en <em>Audit, Conseil</em> et Expertise"
+              data-en="Your partner in <em>Audit, Advisory</em> and Expertise"
+            >
+              Your partner in <em>Audit, Advisory</em> and Expertise
+            </h1>
+            <p
+              class="hero__sub"
+              data-fr="F@seg Technology accompagne les entreprises dans leur transformation financière, comptable et organisationnelle avec rigueur et innovation."
+              data-en="F@seg Technology supports businesses in their financial, accounting and organizational transformation with rigour and innovation."
+            >
+              F@seg Technology supports businesses in their financial,
+              accounting and organizational transformation with rigour and
+              innovation.
+            </p>
+            <div class="hero__cta">
+              <a
+                href="#"
+                class="btn btn-primary"
+                onclick="
+                  showPage('about', document.querySelector('[onclick*=about]'))
+                "
+                ><span
+                  data-fr="Découvrez le cabinet"
+                  data-en="Discover the firm"
+                  >Discover the firm</span
+                ></a
+              >
+              <a
+                href="#"
+                class="btn btn-outline"
+                onclick="
+                  document
+                    .getElementById('services')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+                ><span data-fr="Nos services ↓" data-en="Our services ↓"
+                  >Our services ↓</span
+                ></a
+              >
+            </div>
+            <div class="hero__stats reveal">
+              <div class="stat">
+                <div class="stat__num" data-raw="100">100</div>
+                <div
+                  class="stat__label"
+                  data-fr="Formateurs"
+                  data-en="Trainers"
+                >
+                  Trainers
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__num" data-raw="7500">7 500</div>
+                <div
+                  class="stat__label"
+                  data-fr="Participants"
+                  data-en="Participants"
+                >
+                  Participants
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__num" data-raw="9">9</div>
+                <div
+                  class="stat__label"
+                  data-fr="Prix honorifiques"
+                  data-en="Honorary Awards"
+                >
+                  Honorary Awards
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__num" data-raw="250">250+</div>
+                <div
+                  class="stat__label"
+                  data-fr="Programmes"
+                  data-en="Programs"
+                >
+                  Programs
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+          <div class="section-header reveal">
+            <div
+              class="section-eyebrow"
+              data-fr="Ce que nous faisons"
+              data-en="What we do"
+            >
+              What we do
+            </div>
+            <h2 class="section-title">
+              <span
+                data-fr="Des services à haute valeur ajoutée"
+                data-en="High value-added services"
+                >High value-added services</span
+              >
+            </h2>
+          </div>
+          <div class="services-grid">
+            <div class="service-card reveal reveal-delay-1">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-fr="Outsourcing Comptable"
+                data-en="Accounting Outsourcing"
+              >
+                Accounting Outsourcing
+              </h3>
+              <p
+                data-fr="Externalisez vos services comptables pour des économies réelles, le respect de vos obligations légales et un recentrage sur votre cœur de métier."
+                data-en="Outsource your accounting services for real savings, compliance with legal obligations and a refocus on your core business."
+              >
+                Outsource your accounting services for real savings, compliance
+                with legal obligations and a refocus on your core business.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Externalisation"
+                data-en="Outsourcing"
+                >Outsourcing</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-2">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                  />
+                </svg>
+              </div>
+              <h3 data-fr="Financial Advisory" data-en="Financial Advisory">
+                Financial Advisory
+              </h3>
+              <p
+                data-fr="Pour vos projets d'acquisition, cession ou restructuration, nous analysons l'ensemble de vos informations financières pour des décisions éclairées."
+                data-en="For your acquisition, divestiture or restructuring projects, we analyse all your financial information for informed decisions."
+              >
+                For your acquisition, divestiture or restructuring projects, we
+                analyse all your financial information for informed decisions.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Stratégie financière"
+                data-en="Financial Strategy"
+                >Financial Strategy</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-3">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-fr="Audit & Commissariat"
+                data-en="Audit & Statutory Audit"
+              >
+                Audit & Statutory Audit
+              </h3>
+              <p
+                data-fr="Certifier l'information comptable et financière, c'est contribuer à la transparence et à la confiance de vos partenaires et actionnaires."
+                data-en="Certifying accounting and financial information contributes to the transparency and trust of your partners and shareholders."
+              >
+                Certifying accounting and financial information contributes to
+                the transparency and trust of your partners and shareholders.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Certification"
+                data-en="Certification"
+                >Certification</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-1">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <h3 data-fr="Expertise Comptable" data-en="Accounting Expertise">
+                Accounting Expertise
+              </h3>
+              <p
+                data-fr="Solutions d'optimisation complètes intégrant la sécurité de vos opérations et la conformité de vos états financiers."
+                data-en="Comprehensive optimisation solutions integrating the security of your operations and the compliance of your financial statements."
+              >
+                Comprehensive optimisation solutions integrating the security of
+                your operations and the compliance of your financial statements.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Optimisation"
+                data-en="Optimisation"
+                >Optimisation</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-2">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
+              <h3 data-fr="Consulting RH" data-en="HR Consulting">
+                HR Consulting
+              </h3>
+              <p
+                data-fr="Audit interne, contrôle interne, cartographie des risques et optimisation de vos ressources humaines pour une organisation performante."
+                data-en="Internal audit, internal control, risk mapping and optimisation of your human resources for a high-performing organisation."
+              >
+                Internal audit, internal control, risk mapping and optimisation
+                of your human resources for a high-performing organisation.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Organisation"
+                data-en="Organisation"
+                >Organisation</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-3">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"
+                  />
+                </svg>
+              </div>
+              <h3 data-fr="Juridique & Fiscal" data-en="Legal & Tax">
+                Legal & Tax
+              </h3>
+              <p
+                data-fr="Compétences pluridisciplinaires dans tous les domaines du droit liés à votre activité — conformité fiscale et accompagnement juridique."
+                data-en="Multidisciplinary expertise across all areas of law related to your business — tax compliance and legal advisory."
+              >
+                Multidisciplinary expertise across all areas of law related to
+                your business — tax compliance and legal advisory.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Conformité"
+                data-en="Compliance"
+                >Compliance</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-3">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286z"
+                  />
+                </svg>
+              </div>
+              <h3 data-fr="Gestion des Risques" data-en="Risk Management">
+                Risk Management
+              </h3>
+              <p
+                data-fr="La gestion des risques est une composante essentielle de toute stratégie d'entreprise. Nous vous aidons à identifier, évaluer et atténuer les risques pour assurer la résilience et la durabilité de votre organisation."
+                data-en="Managing of risk is an essential part of any business strategy. We help you identify, assess and mitigate risks to ensure the resilience and sustainability of your organization."
+              >
+                Managing of risk is an essential part of any business strategy.
+                We help you identify, assess and mitigate risks to ensure the
+                resilience and sustainability of your organization.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Gestion des Risques"
+                data-en="Risk Management"
+                >Management</span
+              >
+            </div>
+
+            <div class="service-card reveal reveal-delay-3">
+              <div class="service-icon">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-fr="Évaluation d'Entreprise & Soutien aux Accords"
+                data-en="Business Valuation & Deal Support"
+              >
+                Business Valuation & Deal Support
+              </h3>
+              <p
+                data-fr="Les services d'évaluation d'entreprise et de soutien aux accords vous aident à comprendre la véritable valeur de votre entreprise et à naviguer dans des transactions complexes en toute confiance."
+                data-en="Business valuation and deal support services help you understand the true value of your company and navigate complex transactions with confidence."
+              >
+                Business valuation and deal support services help you understand
+                the true value of your company and navigate complex transactions
+                with confidence.
+              </p>
+              <span
+                class="service-tag"
+                data-fr="Évaluation d'Entreprise & Soutien aux Accords"
+                data-en="Business Valuation & Deal Support"
+                >Analysis</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- FORMATIONS -->
+        <section class="section" id="formations">
+          <div class="section-header reveal">
+            <div
+              class="section-eyebrow"
+              data-fr="Renforcement des capacités"
+              data-en="Capacity Building"
+            >
+              Capacity Building
+            </div>
+            <h2 class="section-title">
+              <span
+                data-fr="Programmes de formation"
+                data-en="Training programs"
+                >Training programs</span
+              >
+            </h2>
+          </div>
+          <div class="formations-grid">
+            <div class="formation-card reveal reveal-delay-1">
+              <div class="formation-img">
+                <div class="formation-img-overlay"></div>
+                <span class="formation-img-icon">📊</span>
+              </div>
+              <div class="formation-body">
+                <h3
+                  data-fr="Techniques Comptables & Fiscales"
+                  data-en="Accounting & Tax Techniques"
+                >
+                  Accounting & Tax Techniques
+                </h3>
+                <p
+                  data-fr="Maîtrisez les fondamentaux comptables, financiers et fiscaux pour accompagner la croissance de votre organisation."
+                  data-en="Master the accounting, financial and tax fundamentals to support your organisation's growth."
+                >
+                  Master the accounting, financial and tax fundamentals to
+                  support your organisation's growth.
+                </p>
+                <div class="formation-meta">
+                  <span class="meta-chip" data-fr="5 mois" data-en="5 months"
+                    >5 months</span
+                  >
+                  <span class="meta-chip">200 000 GNF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formation-card reveal reveal-delay-2">
+              <div
+                class="formation-img"
+                style="background: linear-gradient(135deg, #0d2b4e, #0d1b3e)"
+              >
+                <div class="formation-img-overlay"></div>
+                <span class="formation-img-icon">📈</span>
+              </div>
+              <div class="formation-body">
+                <h3
+                  data-fr="Finance & Risk Management"
+                  data-en="Finance & Risk Management"
+                >
+                  Finance & Risk Management
+                </h3>
+                <p
+                  data-fr="Développez une expertise approfondie en analyse financière, gestion des risques et stratégie d'investissement."
+                  data-en="Develop in-depth expertise in financial analysis, risk management and investment strategy."
+                >
+                  Develop in-depth expertise in financial analysis, risk
+                  management and investment strategy.
+                </p>
+                <div class="formation-meta">
+                  <span class="meta-chip" data-fr="8 mois" data-en="8 months"
+                    >8 months</span
+                  >
+                  <span class="meta-chip">500 000 GNF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formation-card reveal reveal-delay-3">
+              <div
+                class="formation-img"
+                style="background: linear-gradient(135deg, #0d3a2e, #0d1b3e)"
+              >
+                <div class="formation-img-overlay"></div>
+                <span class="formation-img-icon">💻</span>
+              </div>
+              <div class="formation-body">
+                <h3
+                  data-fr="Informatique & Systèmes d'Information"
+                  data-en="IT & Information Systems"
+                >
+                  IT & Information Systems
+                </h3>
+                <p
+                  data-fr="Déployez des solutions numériques adaptées aux besoins opérationnels de votre entreprise."
+                  data-en="Deploy digital solutions tailored to your company's operational needs."
+                >
+                  Deploy digital solutions tailored to your company's
+                  operational needs.
+                </p>
+                <div class="formation-meta">
+                  <span class="meta-chip" data-fr="9 mois" data-en="9 months"
+                    >9 months</span
+                  >
+                  <span class="meta-chip">400 000 GNF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formation-card reveal">
+              <div
+                class="formation-img"
+                style="background: linear-gradient(135deg, #3a1a0d, #0d1b3e)"
+              >
+                <div class="formation-img-overlay"></div>
+                <span class="formation-img-icon">🔍</span>
+              </div>
+              <div class="formation-body">
+                <h3
+                  data-fr="Audit & Diagnostic Financier"
+                  data-en="Audit & Financial Diagnosis"
+                >
+                  Audit & Financial Diagnosis
+                </h3>
+                <p
+                  data-fr="Apprenez à conduire des missions d'audit interne et à diagnostiquer la santé financière d'une organisation."
+                  data-en="Learn to conduct internal audit assignments and diagnose the financial health of an organisation."
+                >
+                  Learn to conduct internal audit assignments and diagnose the
+                  financial health of an organisation.
+                </p>
+                <div class="formation-meta">
+                  <span class="meta-chip" data-fr="10 mois" data-en="10 months"
+                    >10 months</span
+                  >
+                  <span class="meta-chip">200 000 GNF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+        <footer class="footer">
+          <p>© 2025 F@seg Technology — Conakry, Guinée</p>
+          <div class="footer__links">
+            <a href="#">LinkedIn</a><a href="#">Facebook</a>
+            <a href="#">contact@fasegtechnology.com</a>
+          </div>
+        </footer>
+      </div>
+      <!-- /page-home -->
+
+      <!-- ══ ABOUT PAGE ══ -->
+      <div class="page" id="page-about">
+        <section class="about-hero">
+          <div class="about-hero__inner reveal">
+            <div
+              class="section-eyebrow"
+              style="margin-bottom: 16px"
+              data-fr="Notre identité"
+              data-en="Our identity"
+            >
+              Our identity
+            </div>
+            <h1
+              data-fr="Un cabinet qui <em style='font-style:normal;background:linear-gradient(135deg,var(--gold-lt),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent'>place la rigueur</em> au cœur de chaque mission"
+              data-en="A firm that places <em style='font-style:normal;background:linear-gradient(135deg,var(--gold-lt),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent'>rigour</em> at the heart of every engagement"
+            >
+              A firm that places
+              <em
+                style="
+                  font-style: normal;
+                  background: linear-gradient(
+                    135deg,
+                    var(--gold-lt),
+                    var(--cyan)
+                  );
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                "
+                >rigour</em
+              >
+              at the heart of every engagement
+            </h1>
+            <p
+              data-fr="F@seg Technology est un cabinet d'audit, de conseil et d'expertise comptable fondé à Conakry. Nous offrons aux entreprises un service de qualité dans les domaines de l'audit financier, de l'accompagnement comptable, de l'organisation, de la mise en place de systèmes d'information et du conseil juridique et fiscal."
+              data-en="F@seg Technology is an audit, advisory and accounting firm founded in Conakry. We provide businesses with quality services in financial auditing, accounting support, organisational development, information systems implementation, and legal and tax advisory."
+            >
+              F@seg Technology is an audit, advisory and accounting firm founded
+              in Conakry. We provide businesses with quality services in
+              financial auditing, accounting support, organisational
+              development, information systems implementation, and legal and tax
+              advisory.
+            </p>
+          </div>
+
+          <div class="values-grid">
+            <div class="value-card reveal reveal-delay-1">
+              <div class="value-icon">🎯</div>
+              <h3 data-fr="Rigueur" data-en="Rigour">Rigour</h3>
+              <p
+                data-fr="Chaque mission est conduite avec précision et professionnalisme pour garantir des résultats fiables et conformes aux normes internationales."
+                data-en="Every engagement is conducted with precision and professionalism to ensure reliable results that meet international standards."
+              >
+                Every engagement is conducted with precision and professionalism
+                to ensure reliable results that meet international standards.
+              </p>
+            </div>
+            <div class="value-card reveal reveal-delay-2">
+              <div class="value-icon">🤝</div>
+              <h3 data-fr="Partenariat" data-en="Partnership">Partnership</h3>
+              <p
+                data-fr="Nous nous engageons à construire des relations durables avec nos clients, fondées sur la confiance, la transparence et l'écoute."
+                data-en="We are committed to building lasting relationships with our clients, founded on trust, transparency and attentiveness."
+              >
+                We are committed to building lasting relationships with our
+                clients, founded on trust, transparency and attentiveness.
+              </p>
+            </div>
+            <div class="value-card reveal reveal-delay-3">
+              <div class="value-icon">💡</div>
+              <h3 data-fr="Innovation" data-en="Innovation">Innovation</h3>
+              <p
+                data-fr="Nous intégrons les outils numériques et les meilleures pratiques pour apporter des solutions modernes à des enjeux complexes."
+                data-en="We integrate digital tools and best practices to bring modern solutions to complex challenges."
+              >
+                We integrate digital tools and best practices to bring modern
+                solutions to complex challenges.
+              </p>
+            </div>
+            <div class="value-card reveal">
+              <div class="value-icon">🌍</div>
+              <h3 data-fr="Impact local" data-en="Local Impact">
+                Local Impact
+              </h3>
+              <p
+                data-fr="Ancrés en Guinée, nous comprenons les réalités du tissu économique local et accompagnons sa modernisation."
+                data-en="Rooted in Guinea, we understand the realities of the local business landscape and support its modernisation."
+              >
+                Rooted in Guinea, we understand the realities of the local
+                business landscape and support its modernisation.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-header reveal">
+            <div
+              class="section-eyebrow"
+              data-fr="Notre équipe"
+              data-en="Our team"
+            >
+              Our team
+            </div>
+            <h2 class="section-title">
+              <span
+                data-fr="Des experts à votre service"
+                data-en="Experts at your service"
+                >Experts at your service</span
+              >
+            </h2>
+          </div>
+          <div class="team-grid">
+            <div class="team-card reveal reveal-delay-1">
+              <div class="team-avatar">
+                <img src="./assets/images/diop.png" alt="DIOP Aliou" />
+              </div>
+              <h4>DIOP Aliou</h4>
+              <span
+                class="role"
+                data-fr="Managing Partner"
+                data-en="Managing Partner"
+                >Managing Partner</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-2">
+              <div class="team-avatar">
+                <img src="./assets/images/diallo.png" alt="DIALLO Mamadou" />
+              </div>
+              <h4>DIALLO Mamadou</h4>
+              <span
+                class="role"
+                data-fr="Senior Audit & Conseil"
+                data-en="Senior Audit & Advisory"
+                >Senior Audit & Advisory</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-3">
+              <div class="team-avatar">
+                <img src="./assets/images/abdoul.png" alt="DIALLO Abdoulaye" />
+              </div>
+              <h4>DIALLO Abdoulaye</h4>
+              <span
+                class="role"
+                data-fr="Responsable Comptabilité"
+                data-en="Head Accountant"
+                >Head Accountant</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-1">
+              <div class="team-avatar">
+                <img src="./assets/images/masall.png" alt="DIOP Mouctar" />
+              </div>
+              <h4>DIOP Mouctar</h4>
+              <span class="role" data-fr="Responsable IT" data-en="Head IT"
+                >Head IT</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-2">
+              <div class="team-avatar">
+                <img src="./assets/images/thiam.png" alt="THIAM Mohamed" />
+              </div>
+              <h4>THIAM Mohamed</h4>
+              <span
+                class="role"
+                data-fr="Fiscal & Juridique"
+                data-en="Tax & Legal"
+                >Tax & Legal</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-3">
+              <div class="team-avatar">
+                <img src="./assets/images/djoude.png" alt="DIALLO Djoudé" />
+              </div>
+              <h4>DIALLO Djoudé</h4>
+              <span
+                class="role"
+                data-fr="Resp. Admin & RH"
+                data-en="Head Admin & HR"
+                >Head Admin & HR</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-1">
+              <div class="team-avatar">
+                <img src="./assets/images/aissatu.png" alt="DIALLO Aissatou" />
+              </div>
+              <h4>DIALLO Aissatou</h4>
+              <span
+                class="role"
+                data-fr="Senior Formation"
+                data-en="Senior Training"
+                >Senior Training</span
+              >
+            </div>
+
+            <div class="team-card reveal reveal-delay-2">
+              <div class="team-avatar">
+                <img src="./assets/images/camara.png" alt="CAMARA Mariame" />
+              </div>
+              <h4>CAMARA Mariame</h4>
+              <span
+                class="role"
+                data-fr="Senior Formation"
+                data-en="Senior Training"
+                >Senior Training</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+        <footer class="footer">
+          <p>© 2025 F@seg Technology — Conakry, Guinée</p>
+          <div class="footer__links">
+            <a href="#">LinkedIn</a><a href="#">Facebook</a>
+            <a href="#">contact@fasegtechnology.com</a>
+          </div>
+        </footer>
+      </div>
+      <!-- /page-about -->
+    </main>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
